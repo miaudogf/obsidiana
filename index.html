@@ -1,0 +1,2168 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Obsidiana</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap">
+<style>
+/* Direção: obsidiana prateada. Preto absoluto, vidro, reflexo prateado; brasa só para calor e voto. */
+:root {
+  color-scheme: dark;
+  --void: #000000;
+  --glass: #0b0c0e;
+  --glass-2: #121418;
+  --line: rgba(201, 211, 226, 0.12);
+  --line-strong: rgba(214, 224, 240, 0.32);
+  --text: #eef0f4;
+  --muted: #8d95a3;
+  --silver: #c5ccd7;
+  --ember: #ff8f55;
+  --frost: #86aee0;
+  --danger: #ff6b6b;
+  --ok: #7fd6a4;
+  --sheen: linear-gradient(180deg, #ffffff 0%, #d5dbe4 45%, #a9b2bf 100%);
+  --display: 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --body: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
+  --radius: 14px;
+  --radius-sm: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--void); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(900px 420px at 50% -120px, rgba(170, 186, 214, 0.17), transparent 70%) var(--void);
+  background-repeat: no-repeat;
+  color: var(--text);
+  font: 500 15px/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.25; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+h1 { font-size: 1.65rem; letter-spacing: -0.02em; }
+h2 { font-size: 1.05rem; }
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: #fff; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.45; }
+:focus-visible { outline: 2px solid var(--silver); outline-offset: 2px; }
+.main:focus { outline: none; }
+::selection { background: #c5ccd7; color: #000; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); }
+.icon { flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 30; background: #fff; color: #000; padding: 8px 14px; border-radius: 8px; }
+.skip-link:focus { top: 12px; }
+
+.topbar { position: sticky; top: 0; padding-top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.topbar-inner { max-width: 1280px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 14px; min-height: 62px; }
+.brand { display: flex; align-items: center; gap: 9px; font: 700 1.08rem var(--display); letter-spacing: -0.02em; }
+.search-trigger { flex: 0 1 340px; margin: 0 auto; display: flex; align-items: center; gap: 9px; height: 38px; padding: 0 8px 0 14px; background: var(--glass); border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+.search-trigger:hover { border-color: var(--line-strong); color: var(--text); }
+.search-trigger kbd { margin-left: auto; font: 500 0.7rem var(--mono); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+
+.shell { max-width: 1280px; margin: 0 auto; padding: 24px 20px 48px; display: grid; grid-template-columns: 200px minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+.no-rail .shell { grid-template-columns: 200px minmax(0, 820px); }
+.no-rail .rail { display: none; }
+.main, .rail { min-width: 0; }
+.sidenav { position: sticky; top: 86px; display: flex; flex-direction: column; gap: 22px; max-height: calc(100vh - 100px); overflow-y: auto; }
+.nav-group { display: flex; flex-direction: column; gap: 2px; }
+.nav-title { color: var(--muted); font-size: 0.8rem; padding: 0 12px 4px; }
+.nav-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 12px; border-radius: var(--radius-sm); color: var(--silver); overflow-wrap: anywhere; }
+.nav-item:hover { background: var(--glass-2); }
+.nav-item[aria-current='page'] { background: var(--glass-2); color: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.dot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--silver); }
+
+.footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+.footer-inner { max-width: 1280px; margin: 0 auto; padding: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+.page-head { margin-bottom: 18px; }
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
+.tabs.toolbar { justify-content: flex-start; width: fit-content; max-width: 100%; }
+.feed { display: flex; flex-direction: column; gap: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.row.end { justify-content: flex-end; }
+
+@media (max-width: 1080px) {
+  .shell, .no-rail .shell { grid-template-columns: 190px minmax(0, 1fr); }
+  .rail { grid-column: 2; }
+}
+/* Botões */
+.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass-2); font-weight: 700; font-size: 0.9rem; white-space: nowrap; transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
+.btn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.28) 50%, transparent 65%); transform: translateX(-120%); transition: transform 0.45s; pointer-events: none; }
+.btn:not(:disabled):hover { border-color: var(--line-strong); transform: translateY(-1px); }
+.btn:not(:disabled):hover::after { transform: translateX(120%); }
+.btn-primary { background: var(--sheen); color: #05060a; border-color: transparent; }
+.btn-primary:hover { color: #000; box-shadow: 0 6px 26px rgba(190, 204, 230, 0.28); }
+.btn-ghost { background: transparent; border-color: transparent; }
+.btn-danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+.btn-lg { height: 46px; padding: 0 24px; font-size: 0.95rem; }
+.btn-block { width: 100%; }
+.btn-left { justify-content: flex-start; }
+.icon-btn { display: inline-grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid transparent; background: transparent; color: var(--silver); }
+.icon-btn:hover { border-color: var(--line-strong); color: #fff; }
+.me { padding: 0 10px; }
+
+.tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: var(--glass); border: 1px solid var(--line); border-radius: 999px; align-self: flex-start; }
+.tabs.toolbar { margin-bottom: 14px; gap: 4px; }
+.tab { border: 0; background: transparent; color: var(--muted); border-radius: 999px; padding: 5px 15px; font-weight: 700; font-size: 0.86rem; }
+.tab:hover { color: var(--text); }
+.tab[aria-pressed='true'] { background: var(--sheen); color: #05060a; }
+
+/* Superfícies */
+.card { background: linear-gradient(180deg, rgba(190, 204, 230, 0.065), rgba(190, 204, 230, 0.018)); border: 1px solid var(--line); border-radius: var(--radius); }
+.panel { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.gate { padding: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.empty { color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px 20px; text-align: center; }
+.tag { font-size: 0.68rem; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; line-height: 1.6; }
+.tag-staff { color: #000; background: var(--silver); border-color: transparent; }
+
+/* Hero */
+.hero-wrap { margin-bottom: 24px; container-type: inline-size; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: center; padding: 22px 0 30px; }
+.hero-copy { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.hero h1 { font-size: clamp(2rem, 3.4vw, 2.7rem); line-height: 1.1; letter-spacing: -0.035em; background: var(--sheen); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { color: var(--muted); max-width: 46ch; }
+.hero .btn-lg { padding: 0 19px; }
+@container (max-width: 640px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+.keycard { min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 18px; border: 1px solid var(--line-strong); border-radius: 6px 28px; background: linear-gradient(128deg, rgba(214, 224, 244, 0.16), transparent 38%, rgba(214, 224, 244, 0.05) 62%, transparent), var(--glass); box-shadow: 0 30px 70px -35px rgba(170, 190, 225, 0.45); }
+.keycard-row { display: flex; justify-content: space-between; align-items: center; font-family: var(--display); font-size: 0.9rem; color: var(--silver); }
+.keycard .btn { align-self: flex-start; }
+.keycard .code-box { padding: 14px 8px; }
+.keycard .code-value { font-size: clamp(0.76rem, 3.4vw, 0.86rem); letter-spacing: 0; }
+.code-box { background: #000; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px; text-align: center; }
+.code-value { font: 700 clamp(0.88rem, 3.6vw, 1.02rem)/1.7 var(--mono); letter-spacing: 0.04em; overflow-wrap: anywhere; user-select: all; }
+
+.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: slide 45s linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+.marquee-set { display: flex; gap: 10px; padding-right: 10px; }
+.chip { border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; color: var(--silver); font-size: 0.85rem; white-space: nowrap; }
+.chip:hover { border-color: var(--line-strong); background: var(--glass-2); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* Publicações */
+.post { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding: 16px 16px 12px 10px; transition: border-color 0.15s; }
+.post:hover { border-color: var(--line-strong); }
+.post-content { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.post-title { font-size: 1.08rem; }
+.post-full .post-title { font-size: 1.5rem; }
+.excerpt { color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.post-url { display: flex; align-items: center; gap: 6px; color: var(--frost); font-size: 0.88rem; overflow-wrap: anywhere; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 0.8rem; color: var(--muted); min-width: 0; }
+.community { color: var(--text); font-weight: 700; }
+.user { display: inline-flex; align-items: center; gap: 6px; }
+.user-link { display: inline-flex; align-items: center; gap: 5px; }
+.sigil { flex: none; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 0.82rem; }
+.action { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: var(--muted); padding: 4px 9px; border-radius: 8px; font-weight: 600; font-size: 0.82rem; }
+.action:hover { background: var(--glass-2); color: var(--text); }
+.action[aria-pressed='true'] { color: #fff; }
+.action[aria-pressed='true'] .icon { fill: currentColor; }
+
+.votes { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 34px; }
+.vote { display: grid; place-items: center; width: 30px; height: 28px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); }
+.vote:hover { background: var(--glass-2); color: var(--text); }
+.vote-up[aria-pressed='true'] { color: var(--ember); }
+.vote-down[aria-pressed='true'] { color: var(--frost); }
+.vote[aria-pressed='true'] .icon { fill: currentColor; }
+.score { font: 700 0.85rem var(--display); font-variant-numeric: tabular-nums; }
+.actions .votes { flex-direction: row; margin-right: 6px; }
+
+.heat { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font-size: 0.76rem; color: var(--muted); padding-left: 8px; }
+.heat-bar { width: 52px; height: 4px; border-radius: 4px; background: var(--glass-2); overflow: hidden; }
+.heat-bar span { display: block; height: 100%; background: #5d6676; }
+.heat-morno .heat-bar span { background: linear-gradient(90deg, #8a6a5a, #d9a07c); }
+.heat-brasa { color: var(--ember); }
+.heat-brasa .heat-bar span { background: linear-gradient(90deg, #b3321c, var(--ember), #ffd29a); }
+
+.rich { display: flex; flex-direction: column; gap: 10px; overflow-wrap: anywhere; }
+.rich a { color: var(--frost); text-decoration: underline; }
+.quote { color: var(--ok); }
+.back { color: var(--muted); font-size: 0.86rem; align-self: flex-start; }
+
+/* Comentários */
+.comments { display: flex; flex-direction: column; gap: 18px; }
+.comment-form { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.hint { margin-right: auto; }
+.comment-list { display: flex; flex-direction: column; gap: 16px; }
+.comment { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.comment-body { display: flex; flex-direction: column; gap: 6px; padding-left: 28px; }
+.collapse { width: 20px; height: 20px; padding: 0; line-height: 1; border: 1px solid var(--line); border-radius: 6px; background: var(--glass); color: var(--muted); }
+.replies { display: flex; flex-direction: column; gap: 14px; margin-left: 9px; padding-left: 18px; border-left: 1px solid var(--line); }
+.replies:empty { display: none; }
+.replies-flat { margin-left: 0; padding-left: 8px; }
+.removed { font-style: italic; }
+
+/* Trilho */
+.panel h2 { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; }
+.panel p { font-size: 0.86rem; }
+.pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); animation: pulse 2s infinite; }
+@keyframes pulse { 50% { opacity: 0.3; } }
+.activity { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.activity a { display: flex; gap: 10px; align-items: center; padding: 6px; margin: 0 -6px; border-radius: var(--radius-sm); }
+.activity a:hover { background: var(--glass-2); }
+.activity a > span { display: flex; flex-direction: column; min-width: 0; }
+.activity-who { color: var(--muted); font-size: 0.75rem; }
+.activity-title { font-size: 0.85rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* Comunidades e perfil */
+.community-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; padding-bottom: 18px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.community-head > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.community-card { padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.community-card p { color: var(--muted); font-size: 0.88rem; overflow-wrap: anywhere; }
+.community-foot { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.profile-head { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 20px; }
+.profile-info { flex: 1 1 220px; min-width: 0; }
+.rules { margin: 0; padding: 20px 20px 20px 44px; display: flex; flex-direction: column; gap: 16px; }
+
+/* Formulários */
+.form { padding: 20px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 0.88rem; }
+.field small { font-weight: 500; }
+input:not([type='checkbox']), textarea, select { width: 100%; min-width: 0; background: #000; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; font-weight: 500; font-size: 0.93rem; }
+input:not([type='checkbox']):hover, textarea:hover, select:hover { border-color: var(--line-strong); }
+textarea { resize: vertical; }
+::placeholder { color: #5f6674; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.86rem; color: var(--silver); }
+.check input { margin-top: 4px; accent-color: #c5ccd7; flex: none; }
+.form-error { color: var(--danger); font-size: 0.86rem; }
+.form-error:empty { display: none; }
+
+/* Dialogs e avisos */
+.dialog { width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 22px; background: var(--glass); color: var(--text); border: 1px solid var(--line-strong); border-radius: 20px; box-shadow: 0 40px 120px -30px rgba(160, 182, 222, 0.35); }
+.dialog::backdrop { background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(5px); }
+.dialog-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+.palette { width: min(580px, calc(100vw - 32px)); margin-top: 10vh; }
+.results { display: flex; flex-direction: column; gap: 2px; max-height: 50vh; overflow-y: auto; }
+.result { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 12px; border-radius: var(--radius-sm); }
+.result span { min-width: 0; overflow-wrap: anywhere; }
+.result small { color: var(--muted); flex: none; }
+.result:hover, .result.active { background: var(--glass-2); }
+.toasts { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: flex; flex-direction: column; gap: 8px; max-width: min(360px, calc(100vw - 32px)); }
+.toast { background: var(--glass-2); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 0.88rem; }
+.toast-success { border-color: rgba(127, 214, 164, 0.55); }
+.toast-error { border-color: rgba(255, 107, 107, 0.65); }
+/* Tudo que é específico de celular e de toque fica neste arquivo (carregado por último). */
+.tabbar, .only-mobile { display: none; }
+* { -webkit-tap-highlight-color: transparent; }
+button, a, label, summary { touch-action: manipulation; }
+body:has(dialog[open]) { overflow: hidden; }
+
+/* ───── Dedo: alvos de pelo menos 40px e nada de efeito de mouse "grudado" ───── */
+@media (pointer: coarse) {
+  .btn { height: 44px; }
+  .btn-lg { height: 48px; }
+  .icon-btn { width: 44px; height: 44px; }
+  .tab { min-height: 40px; }
+  .vote { width: 40px; height: 40px; }
+  .action { min-width: 40px; min-height: 40px; justify-content: center; }
+  .chip { display: inline-flex; align-items: center; min-height: 40px; }
+  .collapse { position: relative; width: 28px; height: 28px; }
+  .collapse::after { content: ''; position: absolute; inset: -8px; }
+  .meta a { padding-block: 6px; margin-block: -4px; }
+  .back { padding-block: 10px; }
+  .check input { width: 20px; height: 20px; margin-top: 1px; }
+  .hint, .search-trigger kbd { display: none; }
+  /* 16px evita o zoom automático do iPhone ao focar um campo. */
+  input:not([type='checkbox']), textarea, select { font-size: 16px; }
+}
+
+@media (hover: none) {
+  .btn::after { display: none; }
+  .btn:not(:disabled):hover { transform: none; }
+  .btn:not(:disabled):active, .tabbar-item:active { transform: scale(0.96); }
+  .post:hover { border-color: var(--line); }
+  .action:hover, .vote:hover { background: transparent; }
+  .action:active, .vote:active, .nav-item:active, .result:active { background: var(--glass-2); }
+}
+
+/* ───── Tela de celular, em pé ou deitado ───── */
+@media (max-width: 760px), (max-height: 500px) and (pointer: coarse) {
+  .only-mobile { display: inline-flex; }
+  .hide-mobile, .topbar .hide-mobile, .sidenav, .search-trigger { display: none; }
+
+  body { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
+
+  .topbar-inner { min-height: 56px; gap: 8px; padding: 6px max(14px, env(safe-area-inset-right, 0px)) 6px max(14px, env(safe-area-inset-left, 0px)); }
+  .topbar-actions { margin-left: auto; gap: 4px; }
+
+  .shell, .no-rail .shell { grid-template-columns: minmax(0, 1fr); max-width: 680px; gap: 20px; padding: 14px max(12px, env(safe-area-inset-right, 0px)) 32px max(12px, env(safe-area-inset-left, 0px)); }
+  .rail { grid-column: 1; }
+  .footer-inner { padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+
+  h1 { font-size: 1.4rem; }
+  .tabs, .tabs.toolbar { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; align-self: stretch; }
+  .tab { padding-inline: 6px; }
+  .toolbar > .tabs { flex: 1; }
+
+  /* Início */
+  .hero { gap: 18px; padding: 8px 4px 18px; }
+  .hero h1 { font-size: clamp(1.75rem, 8.4vw, 2.3rem); }
+  .hero .row .btn { flex: 1 1 140px; }
+  .marquee { overflow-x: auto; mask-image: none; scrollbar-width: none; scroll-snap-type: x proximity; }
+  .marquee::-webkit-scrollbar { display: none; }
+  .marquee-track { animation: none; }
+  .marquee .dup { display: none; }
+  .chip { scroll-snap-align: start; }
+
+  /* Publicação: conteúdo em largura total e votos junto das ações */
+  .post { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 4px; padding: 14px 12px 8px; }
+  .post-content { display: contents; }
+  .post-content > * { order: 1; flex: 0 0 100%; min-width: 0; }
+  .post > .votes { order: 2; flex-direction: row; gap: 0; background: var(--glass-2); border-radius: 999px; }
+  .post > .votes .score { min-width: 22px; text-align: center; }
+  .post-content > .actions { order: 3; flex: 1 1 0; flex-wrap: nowrap; gap: 0; }
+  .post-content > .actions .action { padding-inline: 6px; }
+  .actions .word { display: none; }
+  .comment .actions .word { display: inline; }
+  .heat { padding-left: 4px; white-space: nowrap; }
+  .heat-bar { width: 28px; }
+  .post-full .post-title { font-size: 1.3rem; }
+
+  /* Comentários: menos recuo, mais texto */
+  .comment-body { padding-left: 2px; }
+  .replies { margin-left: 6px; padding-left: 10px; }
+  .replies .replies .replies { margin-left: 0; padding-left: 8px; }
+
+  .form { padding: 16px; }
+  .form .row.end .btn { flex: 1; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .profile-head > .row { width: 100%; }
+  .profile-head > .row .btn:first-child { flex: 1; }
+
+  /* Janelas: folha inferior para ações curtas, tela cheia quando há teclado */
+  .dialog { position: fixed; inset: auto 0 0; margin: 0; width: 100%; max-width: 100%; max-height: 85dvh; border-width: 1px 0 0; border-radius: 22px 22px 0 0; padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+  .dialog[open] { animation: sheet-up 0.22s ease-out; }
+  .dialog.auth, .dialog.palette { inset: 0; margin: 0; width: 100%; height: 100dvh; max-height: 100dvh; border: 0; border-radius: 0; padding-top: calc(14px + env(safe-area-inset-top, 0px)); }
+  .results { max-height: none; }
+  .result { min-height: 48px; }
+
+  .toasts { left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); max-width: none; }
+  /* um aviso por vez, sem bloquear o toque no que está atrás */
+  .toasts { pointer-events: none; }
+  .toast:not(:last-child) { display: none; }
+
+  /* Barra inferior */
+  .tabbar { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 4px max(4px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-left, 0px)); background: rgba(6, 7, 9, 0.94); backdrop-filter: blur(14px); border-top: 1px solid var(--line); }
+  .tabbar-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; min-height: 54px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font-size: 0.66rem; font-weight: 700; line-height: 1.2; }
+  .tabbar-item[aria-current='page'] { color: #fff; background: var(--glass-2); }
+  .tabbar-glyph { display: grid; place-items: center; height: 26px; }
+  .tabbar-publish .tabbar-glyph { width: 44px; border-radius: 999px; background: var(--sheen); color: #05060a; }
+  /* Com o teclado aberto, a barra sai do caminho. */
+  body:has(.main :is(textarea, input:not([type='checkbox'])):focus) .tabbar { display: none; }
+}
+
+@media (max-width: 400px) {
+  .heat-bar { display: none; }
+}
+
+@keyframes sheet-up { from { transform: translateY(24px); opacity: 0.4; } }
+
+.topbar { top: env(safe-area-inset-top, 0px); padding-top: 0; }
+body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 25; background: #000; }
+@media (max-width: 760px) { .shell, .no-rail .shell { padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); } }
+</style>
+
+  <a class="skip-link" href="#main" id="skip">Pular para o conteúdo</a>
+  <header id="topbar" class="topbar"></header>
+  <div class="shell">
+    <nav id="sidenav" class="sidenav" aria-label="Navegação"></nav>
+    <main id="main" class="main" tabindex="-1"></main>
+    <aside id="rail" class="rail"></aside>
+  </div>
+  <footer id="footer" class="footer"></footer>
+  <nav id="tabbar" class="tabbar" aria-label="Principal"></nav>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <script>
+(() => {
+  // build/src/config.js
+  var CONFIG = Object.freeze({
+    name: "Obsidiana",
+    codePrefix: "OBS",
+    storageKey: "obsidiana:v1",
+    soundKey: "obsidiana:sound",
+    draftKey: "obsidiana:draft",
+    allowDownload: false,
+    limits: Object.freeze({ title: 140, body: 8e3, comment: 3e3, description: 160 })
+  });
+
+  // build/src/data/validation.js
+  var NAME = /^[a-z0-9_]{3,20}$/;
+  var RESERVED = /* @__PURE__ */ new Set(["admin", "administrador", "mod", "moderador", "equipe", "sistema", "suporte", "root", "obsidiana"]);
+  var ApiError = class extends Error {
+    constructor(message, code = "invalid") {
+      super(message);
+      this.name = "ApiError";
+      this.code = code;
+    }
+  };
+  function validateName(input, what = "O nome de usuário") {
+    const name = String(input ?? "").trim().toLowerCase();
+    if (!NAME.test(name)) throw new ApiError(`${what} precisa ter de 3 a 20 caracteres: letras sem acento, números ou _.`);
+    return name;
+  }
+  function validateUsername(input) {
+    const name = validateName(input);
+    if (RESERVED.has(name) || name.startsWith("demo_")) throw new ApiError("Esse nome é reservado. Escolha outro.");
+    return name;
+  }
+  function requireText(input, { field, max, min = 1 }) {
+    const text = String(input ?? "").replace(/\r\n?/g, "\n").trim();
+    if (text.length < min) throw new ApiError(`Preencha ${field}.`);
+    if (text.length > max) throw new ApiError(`Reduza ${field} para até ${max} caracteres.`);
+    return text;
+  }
+  function safeUrl(input) {
+    try {
+      const url = new URL(String(input).trim());
+      return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
+
+  // build/src/data/crypto.js
+  var ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  var LENGTH = 20;
+  function generateCode() {
+    const bytes = globalThis.crypto.getRandomValues(new Uint8Array(LENGTH));
+    const raw = Array.from(bytes, (b) => ALPHABET[b & 31]).join("");
+    return `${CONFIG.codePrefix}-${raw.match(/.{5}/g).join("-")}`;
+  }
+  function normalizeCode(input) {
+    let raw = String(input ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (raw.length === LENGTH + CONFIG.codePrefix.length && raw.startsWith(CONFIG.codePrefix)) {
+      raw = raw.slice(CONFIG.codePrefix.length);
+    }
+    raw = raw.replace(/O/g, "0").replace(/[IL]/g, "1");
+    return raw.length === LENGTH && [...raw].every((c) => ALPHABET.includes(c)) ? raw : null;
+  }
+  async function hashCode(username, canonicalCode) {
+    if (!globalThis.crypto?.subtle) {
+      throw new ApiError("O login exige uma conexão segura. Abra por https:// ou http://localhost.", "insecure");
+    }
+    const data = new TextEncoder().encode(`${username}:${canonicalCode}`);
+    const digest = await globalThis.crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  function randomId() {
+    return Array.from(globalThis.crypto.getRandomValues(new Uint8Array(8)), (b) => ALPHABET[b & 31]).join("").toLowerCase();
+  }
+
+  // build/src/data/ranking.js
+  var HOUR = 36e5;
+  var HALF_LIFE_HOURS = 18;
+  var decay = (time2, now) => 0.5 ** (Math.max(0, now - time2) / (HALF_LIFE_HOURS * HOUR));
+  function heatOf({ createdAt, score }, commentTimes, now = Date.now()) {
+    const own = (3 + Math.max(0, score) * 0.5) * decay(createdAt, now);
+    return commentTimes.reduce((total, time2) => total + 2 * decay(time2, now), own);
+  }
+  function temperature(heat) {
+    if (heat >= 8) return { key: "brasa", label: "Em brasa", level: Math.min(1, heat / 16) };
+    if (heat >= 3) return { key: "morno", label: "Morno", level: Math.min(1, heat / 16) };
+    return { key: "frio", label: "Frio", level: Math.max(0.08, heat / 16) };
+  }
+  var SORTS = Object.freeze({
+    brasa: (a, b) => b.heat - a.heat,
+    novos: (a, b) => b.createdAt - a.createdAt,
+    top: (a, b) => b.score - a.score || b.createdAt - a.createdAt
+  });
+
+  // build/src/data/seed.js
+  var HOUR2 = 36e5;
+  function createSeed(now = Date.now()) {
+    const ago = (hours) => now - hours * HOUR2;
+    const user = (id, name, joined, extra = {}) => ({ id, name, codeHash: null, demo: true, createdAt: ago(900), joined, saved: [], ...extra });
+    const community = (slug, description) => ({ slug, description, createdAt: ago(1e3) });
+    const post = (id, community_, authorId, hours, base, title, body, extra = {}) => ({ id, community: community_, authorId, createdAt: ago(hours), base, votes: {}, title, body, url: null, deleted: false, ...extra });
+    const comment = (id, postId, parentId, authorId, hours, base, body) => ({ id, postId, parentId, authorId, createdAt: ago(hours), base, votes: {}, body, deleted: false });
+    return {
+      version: 1,
+      session: null,
+      users: [
+        user("u0", "equipe", ["ajuda"], { demo: false, staff: true }),
+        user("u1", "demo_basalto", ["programacao", "tecnologia", "ajuda"]),
+        user("u2", "demo_quartzo", ["jogos", "cultura", "aleatorio"]),
+        user("u3", "demo_onix", ["tecnologia", "jogos", "programacao"]),
+        user("u4", "demo_jade", ["cultura", "aleatorio"])
+      ],
+      communities: [
+        community("programacao", "Código, arquitetura, carreira e aquele bug que só acontece em produção."),
+        community("tecnologia", "Hardware, sistemas, ferramentas e o que está mudando."),
+        community("jogos", "Do indie desconhecido ao lançamento do ano."),
+        community("cultura", "Filmes, séries, música e livros."),
+        community("aleatorio", "O que não cabe em nenhum outro lugar."),
+        community("ajuda", "Dúvidas sobre o próprio fórum.")
+      ],
+      posts: [
+        post(
+          "bemvindo",
+          "ajuda",
+          "u0",
+          30,
+          14,
+          "Seu código de acesso é a sua conta. Guarde antes de fechar a janela.",
+          "Aqui não existe e-mail nem senha. Você escolhe um nome e o site gera um código.\n\n> Perdi o código, e agora?\n\nNão há recuperação. Se você ainda estiver logado, gere um código novo no seu perfil. Um gerenciador de senhas resolve isso muito bem."
+        ),
+        post(
+          "bugbobo",
+          "programacao",
+          "u1",
+          5,
+          21,
+          "Qual foi o bug mais bobo que mais te custou tempo?",
+          'Começo eu: passei uma tarde depurando uma API que "não respondia". O arquivo .env tinha um espaço depois da URL.\n\nContem os de vocês.'
+        ),
+        post(
+          "linuxnote",
+          "tecnologia",
+          "u3",
+          11,
+          12,
+          "Linux no notebook do dia a dia: o que ainda incomoda vocês?",
+          "Para mim é suspender e voltar com o Wi-Fi funcionando. Curioso para saber se é só aqui."
+        ),
+        post(
+          "coopdois",
+          "jogos",
+          "u2",
+          26,
+          9,
+          "Indicações de cooperativos para jogar em dupla",
+          "Procurando algo que dê para jogar em sessões de uma hora, sem precisar de reflexo de atleta."
+        ),
+        post(
+          "reassistir",
+          "cultura",
+          "u4",
+          50,
+          6,
+          "Que filme você reassistiria hoje sem pensar duas vezes?",
+          "Vale animação, vale filme ruim que você ama."
+        ),
+        post("apresente", "aleatorio", "u4", 74, 4, "Apresente-se: de onde você é e o que está fazendo agora?", "Pode ser só uma linha.")
+      ],
+      comments: [
+        comment("c1", "bugbobo", null, "u3", 4, 11, "Variável de ambiente é campeã. A minha foi fuso horário: o teste só quebrava depois das 21h."),
+        comment("c2", "bugbobo", "c1", "u1", 3, 7, "> só quebrava depois das 21h\n\nUTC-3 cobrando o preço. Clássico."),
+        comment("c3", "bugbobo", null, "u2", 1, 3, "Cache do navegador. Vinte minutos mudando CSS que não era carregado."),
+        comment("c4", "linuxnote", null, "u1", 8, 5, "Compartilhar tela em reunião ainda me pega às vezes."),
+        comment("c5", "coopdois", null, "u3", 20, 4, "Jogos de quebra-cabeça em dupla costumam funcionar bem nesse formato."),
+        comment("c6", "bemvindo", null, "u1", 28, 2, "Salvei no gerenciador de senhas. O campo de login já preenche sozinho.")
+      ],
+      reports: []
+    };
+  }
+
+  // build/src/data/storage.js
+  var memory = null;
+  var persistent = (() => {
+    try {
+      localStorage.setItem("__probe", "1");
+      localStorage.removeItem("__probe");
+      return true;
+    } catch {
+      return false;
+    }
+  })();
+  function readJson(key, fallback = null) {
+    try {
+      return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
+  function writeJson(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function loadState() {
+    const state2 = persistent ? readJson(CONFIG.storageKey) : memory;
+    return state2?.version === 1 ? state2 : null;
+  }
+  function saveState(state2) {
+    memory = state2;
+    if (persistent) return writeJson(CONFIG.storageKey, state2);
+    return true;
+  }
+  function clearState() {
+    memory = null;
+    try {
+      localStorage.removeItem(CONFIG.storageKey);
+      localStorage.removeItem(CONFIG.draftKey);
+    } catch {
+    }
+  }
+
+  // build/src/data/api.js
+  var state = loadState() ?? createSeed();
+  var commit = () => {
+    if (!saveState(state)) throw new ApiError("Não foi possível salvar: o armazenamento do navegador está cheio.", "storage");
+  };
+  function reload() {
+    state = loadState() ?? state;
+  }
+  var findUser = (id) => state.users.find((u) => u.id === id);
+  var findUserByName = (name) => state.users.find((u) => u.name === name);
+  var me = () => findUser(state.session) ?? null;
+  function requireUser() {
+    const user = me();
+    if (!user) throw new ApiError("Entre na sua conta para continuar.", "auth");
+    return user;
+  }
+  function findOrFail(list, predicate, message) {
+    const item = list.find(predicate);
+    if (!item) throw new ApiError(message, "not_found");
+    return item;
+  }
+  var findPost = (id) => findOrFail(state.posts, (p) => p.id === id && !p.deleted, "Essa publicação não existe ou foi removida.");
+  var findCommunity = (slug) => findOrFail(state.communities, (c) => c.slug === slug, "Essa comunidade não existe.");
+  var scoreOf = (item) => item.base + Object.values(item.votes).reduce((sum, v) => sum + v, 0);
+  var hasReported = (kind, id) => state.reports.some((r) => r.kind === kind && r.id === id && r.reporterId === state.session);
+  var publicUser = (u) => u && { name: u.name, createdAt: u.createdAt, demo: u.demo, staff: Boolean(u.staff) };
+  function postView(post) {
+    const user = me();
+    const comments = state.comments.filter((c) => c.postId === post.id && !c.deleted);
+    const score = scoreOf(post);
+    const heat = heatOf({ createdAt: post.createdAt, score }, comments.map((c) => c.createdAt));
+    return {
+      id: post.id,
+      community: post.community,
+      title: post.title,
+      body: post.body,
+      url: post.url,
+      createdAt: post.createdAt,
+      author: publicUser(findUser(post.authorId)),
+      score,
+      myVote: user && post.votes[user.id] || 0,
+      commentCount: comments.length,
+      heat,
+      temperature: temperature(heat),
+      saved: Boolean(user?.saved.includes(post.id)),
+      mine: user?.id === post.authorId
+    };
+  }
+  function commentView(comment) {
+    const user = me();
+    const hidden = comment.deleted || hasReported("comment", comment.id);
+    return {
+      id: comment.id,
+      postId: comment.postId,
+      parentId: comment.parentId,
+      createdAt: comment.createdAt,
+      author: hidden ? null : publicUser(findUser(comment.authorId)),
+      body: hidden ? null : comment.body,
+      removedLabel: comment.deleted ? "Comentário removido pelo autor." : "Você denunciou este comentário.",
+      score: scoreOf(comment),
+      myVote: user && comment.votes[user.id] || 0,
+      mine: user?.id === comment.authorId
+    };
+  }
+  function communityView(community) {
+    const user = me();
+    return {
+      slug: community.slug,
+      description: community.description,
+      createdAt: community.createdAt,
+      members: state.users.filter((u) => u.joined.includes(community.slug)).length,
+      posts: visiblePosts().filter((p) => p.community === community.slug).length,
+      joined: Boolean(user?.joined.includes(community.slug))
+    };
+  }
+  var visiblePosts = () => state.posts.filter((p) => !p.deleted && !hasReported("post", p.id));
+  async function session() {
+    return publicUser(me());
+  }
+  async function register(input) {
+    const name = validateUsername(input);
+    if (findUserByName(name)) throw new ApiError("Esse nome já está em uso. Escolha outro.", "taken");
+    const code = generateCode();
+    const codeHash = await hashCode(name, normalizeCode(code));
+    if (findUserByName(name)) throw new ApiError("Esse nome já está em uso. Escolha outro.", "taken");
+    const user = { id: randomId(), name, codeHash, demo: false, createdAt: Date.now(), joined: [], saved: [] };
+    state.users.push(user);
+    state.session = user.id;
+    commit();
+    return { user: publicUser(user), code };
+  }
+  async function login(inputName, inputCode) {
+    const fail = () => new ApiError("Nome de usuário ou código incorretos.", "credentials");
+    const name = String(inputName ?? "").trim().toLowerCase();
+    const code = normalizeCode(inputCode);
+    const user = findUserByName(name);
+    if (!code || !user?.codeHash) throw fail();
+    if (await hashCode(name, code) !== user.codeHash) throw fail();
+    state.session = user.id;
+    commit();
+    return publicUser(user);
+  }
+  async function logout() {
+    state.session = null;
+    commit();
+  }
+  async function rotateCode() {
+    const user = requireUser();
+    const code = generateCode();
+    user.codeHash = await hashCode(user.name, normalizeCode(code));
+    commit();
+    return code;
+  }
+  async function listCommunities() {
+    return state.communities.map(communityView).sort((a, b) => Number(b.joined) - Number(a.joined) || b.posts - a.posts || a.slug.localeCompare(b.slug));
+  }
+  async function getCommunity(slug) {
+    return communityView(findCommunity(slug));
+  }
+  async function createCommunity({ slug: inputSlug, description: inputDescription }) {
+    const user = requireUser();
+    const slug = validateName(inputSlug, "O endereço da comunidade");
+    const description = requireText(inputDescription, { field: "a descrição", max: CONFIG.limits.description, min: 10 });
+    if (state.communities.some((c) => c.slug === slug)) throw new ApiError("Já existe uma comunidade com esse endereço.", "taken");
+    const community = { slug, description, createdAt: Date.now() };
+    state.communities.push(community);
+    user.joined.push(slug);
+    commit();
+    return communityView(community);
+  }
+  async function toggleJoin(slug) {
+    const user = requireUser();
+    findCommunity(slug);
+    user.joined = user.joined.includes(slug) ? user.joined.filter((s) => s !== slug) : [...user.joined, slug];
+    commit();
+    return communityView(findCommunity(slug));
+  }
+  async function listPosts({ community, author, saved, sort: sort2 = "brasa" } = {}) {
+    let posts = visiblePosts();
+    if (community) posts = posts.filter((p) => p.community === community);
+    if (author) posts = posts.filter((p) => findUser(p.authorId)?.name === author);
+    if (saved) {
+      const ids = new Set(requireUser().saved);
+      posts = posts.filter((p) => ids.has(p.id));
+    }
+    return posts.map(postView).sort(SORTS[sort2] ?? SORTS.brasa);
+  }
+  async function getPost(id) {
+    const post = findPost(id);
+    if (hasReported("post", id)) throw new ApiError("Você denunciou esta publicação, então ela fica oculta para você.", "not_found");
+    return postView(post);
+  }
+  async function createPost({ community, title, body = "", url = "", kind = "texto" }) {
+    const user = requireUser();
+    findCommunity(community);
+    const post = {
+      id: randomId(),
+      community,
+      authorId: user.id,
+      createdAt: Date.now(),
+      base: 0,
+      votes: { [user.id]: 1 },
+      title: requireText(title, { field: "o título", max: CONFIG.limits.title, min: 4 }),
+      body: "",
+      url: null,
+      deleted: false
+    };
+    if (kind === "link") {
+      post.url = safeUrl(url);
+      if (!post.url) throw new ApiError("Informe um link completo, começando com http:// ou https://.");
+    } else {
+      post.body = requireText(body, { field: "o texto", max: CONFIG.limits.body });
+    }
+    state.posts.push(post);
+    commit();
+    return postView(post);
+  }
+  async function deletePost(id) {
+    const user = requireUser();
+    const post = findPost(id);
+    if (post.authorId !== user.id) throw new ApiError("Só quem publicou pode remover.", "forbidden");
+    Object.assign(post, { deleted: true, title: "", body: "", url: null });
+    commit();
+  }
+  async function vote(kind, id, value) {
+    const user = requireUser();
+    if (value !== 1 && value !== -1) throw new ApiError("Voto inválido.");
+    const item = kind === "post" ? findPost(id) : findOrFail(state.comments, (c) => c.id === id && !c.deleted, "Esse comentário não existe mais.");
+    if (item.votes[user.id] === value) delete item.votes[user.id];
+    else item.votes[user.id] = value;
+    commit();
+    return { score: scoreOf(item), myVote: item.votes[user.id] ?? 0 };
+  }
+  async function toggleSave(postId) {
+    const user = requireUser();
+    findPost(postId);
+    const saved = !user.saved.includes(postId);
+    user.saved = saved ? [...user.saved, postId] : user.saved.filter((id) => id !== postId);
+    commit();
+    return saved;
+  }
+  async function report(kind, id, reason) {
+    const user = requireUser();
+    if (!hasReported(kind, id)) {
+      state.reports.push({ kind, id, reporterId: user.id, reason, createdAt: Date.now() });
+      commit();
+    }
+  }
+  async function listComments(postId) {
+    return state.comments.filter((c) => c.postId === postId).map(commentView);
+  }
+  async function createComment(postId, parentId, input) {
+    const user = requireUser();
+    findPost(postId);
+    if (parentId) findOrFail(state.comments, (c) => c.id === parentId && c.postId === postId && !c.deleted, "O comentário respondido não existe mais.");
+    const comment = {
+      id: randomId(),
+      postId,
+      parentId: parentId ?? null,
+      authorId: user.id,
+      createdAt: Date.now(),
+      base: 0,
+      votes: { [user.id]: 1 },
+      body: requireText(input, { field: "o comentário", max: CONFIG.limits.comment }),
+      deleted: false
+    };
+    state.comments.push(comment);
+    commit();
+    return commentView(comment);
+  }
+  async function deleteComment(id) {
+    const user = requireUser();
+    const comment = findOrFail(state.comments, (c) => c.id === id, "Esse comentário não existe mais.");
+    if (comment.authorId !== user.id) throw new ApiError("Só quem comentou pode remover.", "forbidden");
+    Object.assign(comment, { deleted: true, body: "" });
+    commit();
+    return commentView(comment);
+  }
+  async function getProfile(name) {
+    const user = findOrFail(state.users, (u) => u.name === name, "Esse usuário não existe.");
+    const posts = visiblePosts().filter((p) => p.authorId === user.id);
+    const comments = state.comments.filter((c) => c.authorId === user.id && !c.deleted);
+    return {
+      user: publicUser(user),
+      isMe: user.id === state.session,
+      reputation: [...posts, ...comments].reduce((sum, item) => sum + scoreOf(item), 0),
+      comments: comments.sort((a, b) => b.createdAt - a.createdAt).map((c) => ({ ...commentView(c), postTitle: state.posts.find((p) => p.id === c.postId && !p.deleted)?.title })).filter((c) => c.postTitle)
+    };
+  }
+  async function recentActivity(limit = 6) {
+    const alive = new Map(visiblePosts().map((p) => [p.id, p]));
+    const events = [
+      ...[...alive.values()].map((p) => ({ type: "post", at: p.createdAt, authorId: p.authorId, postId: p.id })),
+      ...state.comments.filter((c) => !c.deleted && alive.has(c.postId) && !hasReported("comment", c.id)).map((c) => ({ type: "comment", at: c.createdAt, authorId: c.authorId, postId: c.postId }))
+    ];
+    return events.sort((a, b) => b.at - a.at).slice(0, limit).map((e) => ({ type: e.type, at: e.at, author: publicUser(findUser(e.authorId)), postId: e.postId, title: alive.get(e.postId).title }));
+  }
+  var fold = (text) => text.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+  async function search(query) {
+    const q = fold(String(query ?? "").trim());
+    const communities = state.communities.filter((c) => fold(`${c.slug} ${c.description}`).includes(q));
+    const posts = visiblePosts().filter((p) => fold(`${p.title} ${p.body}`).includes(q)).sort((a, b) => b.createdAt - a.createdAt);
+    return { communities: communities.slice(0, 5).map(communityView), posts: posts.slice(0, 7).map(postView) };
+  }
+  async function resetData() {
+    clearState();
+    state = createSeed();
+  }
+
+  // build/src/ui/dom.js
+  function h(tag, props, ...children) {
+    const el = document.createElement(tag);
+    for (const [key, value] of Object.entries(props ?? {})) {
+      if (value === null || value === void 0 || value === false) continue;
+      if (key === "class") el.className = value;
+      else if (key.startsWith("on")) el.addEventListener(key.slice(2).toLowerCase(), value);
+      else if (key === "value") el.value = value;
+      else el.setAttribute(key, value === true ? "" : value);
+    }
+    el.append(...children.flat(Infinity).filter((c) => c !== null && c !== void 0 && c !== false));
+    return el;
+  }
+  function svg(tag, attrs = {}, ...children) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+    el.append(...children.flat());
+    return el;
+  }
+
+  // build/src/ui/icons.js
+  var PATHS = {
+    up: "M12 5l7 8h-4v6H9v-6H5z",
+    down: "M12 19l-7-8h4V5h6v6h4z",
+    comment: "M4 5h16v11H10l-5 4v-4H4z",
+    bookmark: "M6 4h12v16l-6-4-6 4z",
+    flag: "M6 21V4h11l-2 4 2 4H6",
+    trash: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13",
+    search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l5 5",
+    soundOn: "M4 9v6h4l5 4V5L8 9zM16 9c1.5 1.5 1.5 4.5 0 6M19 6c3 3 3 9 0 12",
+    soundOff: "M4 9v6h4l5 4V5L8 9zM16 9l6 6M22 9l-6 6",
+    plus: "M12 5v14M5 12h14",
+    home: "M4 11l8-7 8 7v9h-5v-6H9v6H4z",
+    grid: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+    user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c1.5-4 4.5-5 8-5s6.5 1 8 5",
+    copy: "M9 9h11v11H9zM5 15H4V4h11v1",
+    download: "M12 4v11M7 10l5 5 5-5M5 20h14",
+    close: "M6 6l12 12M18 6L6 18",
+    external: "M14 5h5v5M19 5l-8 8M18 14v5H5V6h5"
+  };
+  function icon(name, size = 18) {
+    return svg(
+      "svg",
+      { viewBox: "0 0 24 24", width: size, height: size, class: `icon icon-${name}`, fill: "none", stroke: "currentColor", "stroke-width": "1.8", "stroke-linejoin": "round", "stroke-linecap": "round", "aria-hidden": "true" },
+      svg("path", { d: PATHS[name] })
+    );
+  }
+
+  // build/src/ui/sigil.js
+  function seeded(text) {
+    let state2 = 2166136261;
+    for (const char of text) state2 = Math.imul(state2 ^ char.codePointAt(0), 16777619);
+    return () => {
+      state2 = Math.imul(state2 ^ state2 >>> 15, 2246822507);
+      state2 = Math.imul(state2 ^ state2 >>> 13, 3266489909);
+      return ((state2 ^= state2 >>> 16) >>> 0) / 4294967296;
+    };
+  }
+  function sigil(name, size = 24) {
+    const random = seeded(name);
+    const sides = 5 + Math.floor(random() * 3);
+    const hue = Math.floor(random() * 360);
+    const points = Array.from({ length: sides }, (_, i) => {
+      const angle = i / sides * Math.PI * 2 - Math.PI / 2;
+      const radius = 11 + random() * 5;
+      return [16 + Math.cos(angle) * radius, 16 + Math.sin(angle) * radius];
+    });
+    const core = [12 + random() * 8, 12 + random() * 8];
+    const facets = points.map((point, i) => {
+      const next = points[(i + 1) % sides];
+      const light = 24 + Math.floor(random() * 58);
+      const saturation = random() > 0.7 ? 38 : 9;
+      return svg("polygon", { points: `${core} ${point} ${next}`, fill: `hsl(${hue} ${saturation}% ${light}%)` });
+    });
+    return svg("svg", { viewBox: "0 0 32 32", width: size, height: size, class: "sigil", "aria-hidden": "true" }, facets);
+  }
+  function brandMark(size = 26) {
+    const facet = (points, fill) => svg("polygon", { points, fill });
+    return svg(
+      "svg",
+      { viewBox: "0 0 32 32", width: size, height: size, "aria-hidden": "true" },
+      facet("16,1 27,11 17,15", "#f4f6f9"),
+      facet("16,1 17,15 6,13", "#9aa3b0"),
+      facet("27,11 22,29 17,15", "#6d7581"),
+      facet("6,13 17,15 11,31", "#434a54"),
+      facet("17,15 22,29 11,31", "#c3cad4")
+    );
+  }
+
+  // build/src/ui/sound.js
+  var HOVER_TARGETS = "button, .btn, [data-sound]";
+  var context = null;
+  var enabled = readJson(CONFIG.soundKey, true);
+  var lastHover = 0;
+  function unlock() {
+    if (!enabled) return;
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    context ??= new AudioContext();
+    if (context.state === "suspended") context.resume().catch(() => {
+    });
+  }
+  function tone({ from, to = from, duration, volume, type = "sine", delay = 0 }) {
+    const start = context.currentTime + delay;
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(from, start);
+    oscillator.frequency.exponentialRampToValueAtTime(to, start + duration);
+    gain.gain.setValueAtTime(1e-4, start);
+    gain.gain.exponentialRampToValueAtTime(volume, start + 5e-3);
+    gain.gain.exponentialRampToValueAtTime(1e-4, start + duration);
+    oscillator.connect(gain).connect(context.destination);
+    oscillator.start(start);
+    oscillator.stop(start + duration + 0.02);
+  }
+  var SOUNDS = {
+    hover: () => {
+      tone({ from: 2400, to: 1900, duration: 0.045, volume: 0.028 });
+    },
+    click: () => {
+      tone({ from: 950, to: 520, duration: 0.07, volume: 0.07, type: "triangle" });
+    },
+    up: () => {
+      tone({ from: 600, to: 1200, duration: 0.11, volume: 0.07 });
+    },
+    down: () => {
+      tone({ from: 520, to: 220, duration: 0.12, volume: 0.07 });
+    },
+    success: () => {
+      tone({ from: 880, duration: 0.16, volume: 0.06 });
+      tone({ from: 1318, duration: 0.24, volume: 0.055, delay: 0.09 });
+    },
+    error: () => {
+      tone({ from: 180, to: 130, duration: 0.18, volume: 0.07, type: "square" });
+    }
+  };
+  function play(name) {
+    if (!enabled || !context) return;
+    if (context.state === "running") SOUNDS[name]?.();
+    else if (name !== "hover") context.resume().then(() => {
+      if (context.state === "running") SOUNDS[name]?.();
+    }).catch(() => {
+    });
+  }
+  var isSoundOn = () => enabled;
+  function toggleSound() {
+    enabled = !enabled;
+    writeJson(CONFIG.soundKey, enabled);
+    if (enabled) {
+      unlock();
+      setTimeout(() => play("success"), 60);
+    }
+    return enabled;
+  }
+  function initSound() {
+    for (const type of ["pointerdown", "pointerup", "touchend", "keydown"]) {
+      document.addEventListener(type, unlock, { capture: true, passive: true });
+    }
+    document.addEventListener("pointerover", (event) => {
+      if (event.pointerType !== "mouse") return;
+      const target2 = event.target.closest?.(HOVER_TARGETS);
+      if (!target2 || target2.disabled || target2.contains(event.relatedTarget)) return;
+      const now = performance.now();
+      if (now - lastHover < 45) return;
+      lastHover = now;
+      play("hover");
+    });
+    document.addEventListener("click", (event) => {
+      const target2 = event.target.closest?.(HOVER_TARGETS);
+      if (!target2 || target2.disabled) return;
+      lastHover = performance.now() + 150;
+      if (!target2.dataset.silent) play("click");
+    });
+  }
+
+  // build/src/ui/format.js
+  var relative = new Intl.RelativeTimeFormat("pt-BR", { numeric: "auto", style: "short" });
+  var UNITS = [["year", 31536e3], ["month", 2592e3], ["day", 86400], ["hour", 3600], ["minute", 60]];
+  function timeAgo(timestamp) {
+    const seconds = Math.round((Date.now() - timestamp) / 1e3);
+    for (const [unit, size] of UNITS) {
+      if (seconds >= size) return relative.format(-Math.floor(seconds / size), unit);
+    }
+    return "agora";
+  }
+  var time = (timestamp) => h("time", { datetime: new Date(timestamp).toISOString(), title: new Date(timestamp).toLocaleString("pt-BR") }, timeAgo(timestamp));
+  var plural = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+  function externalLink(url, label) {
+    return h("a", { href: url, target: "_blank", rel: "noopener noreferrer nofollow ugc" }, label);
+  }
+  function linkify(line) {
+    return line.split(/(https?:\/\/[^\s<>"]+)/g).map((part, i) => {
+      if (i % 2 === 0) return part;
+      const url = safeUrl(part);
+      return url ? externalLink(url, part) : part;
+    });
+  }
+  function richText(text) {
+    const blocks = text.split(/\n{2,}/).map(
+      (block) => h("p", null, block.split("\n").map((line, i) => [
+        i > 0 && h("br"),
+        line.startsWith(">") ? h("span", { class: "quote" }, linkify(line)) : linkify(line)
+      ]))
+    );
+    return h("div", { class: "rich" }, blocks);
+  }
+
+  // build/src/ui/overlay.js
+  function toast(message, kind = "info") {
+    const node = h("div", { class: `toast toast-${kind}` }, message);
+    document.getElementById("toasts").append(node);
+    if (kind === "error") play("error");
+    setTimeout(() => node.remove(), 4200);
+  }
+  function openDialog({ title, content, className = "", dismissible = true, onClose }) {
+    let locked = !dismissible;
+    const closeButton = h("button", { type: "button", class: "icon-btn", "aria-label": "Fechar", onClick: () => close() }, icon("close"));
+    const dialog = h(
+      "dialog",
+      { class: `dialog ${className}`, "aria-label": title },
+      h("div", { class: "dialog-head" }, h("h2", null, title), closeButton),
+      content
+    );
+    const close = () => {
+      locked = false;
+      dialog.close();
+    };
+    const guard = (event) => {
+      if (locked && event.key === "Escape") event.preventDefault();
+    };
+    document.addEventListener("keydown", guard, true);
+    dialog.addEventListener("cancel", (event) => {
+      if (locked) event.preventDefault();
+    });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog && !locked) close();
+    });
+    dialog.addEventListener("close", () => {
+      if (locked) return dialog.showModal();
+      document.removeEventListener("keydown", guard, true);
+      dialog.remove();
+      onClose?.();
+    });
+    closeButton.hidden = locked;
+    document.body.append(dialog);
+    dialog.showModal();
+    return {
+      close,
+      setLocked(value) {
+        locked = value;
+        closeButton.hidden = value;
+      }
+    };
+  }
+  function confirmDialog({ title, message, confirmLabel }) {
+    return new Promise((resolve2) => {
+      let answer = false;
+      const content = h(
+        "div",
+        { class: "stack" },
+        h("p", { class: "muted" }, message),
+        h(
+          "div",
+          { class: "row end" },
+          h("button", { type: "button", class: "btn btn-ghost", onClick: () => dialog.close() }, "Cancelar"),
+          h("button", { type: "button", class: "btn btn-danger", onClick: () => {
+            answer = true;
+            dialog.close();
+          } }, confirmLabel)
+        )
+      );
+      const dialog = openDialog({ title, content, onClose: () => resolve2(answer) });
+    });
+  }
+
+  // build/src/ui/bus.js
+  var target = new EventTarget();
+  var refresh = (detail = {}) => target.dispatchEvent(new CustomEvent("refresh", { detail }));
+  var onRefresh = (handler) => target.addEventListener("refresh", (event) => handler(event.detail));
+
+  // build/src/ui/auth-dialog.js
+  var current = null;
+  async function copyCode(text, element, label) {
+    try {
+      await navigator.clipboard.writeText(text);
+      label.textContent = "Copiado";
+      play("success");
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      label.textContent = "Selecionado, use Ctrl+C";
+    }
+  }
+  function downloadCode(username, code) {
+    const text = `${CONFIG.name}
+Usuário: ${username}
+Código: ${code}
+
+Guarde em local seguro. Sem o código não há como recuperar a conta.
+`;
+    const url = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+    h("a", { href: url, download: `${CONFIG.name.toLowerCase()}-${username}.txt` }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1e3);
+  }
+  function codeReveal({ username, code, doneLabel, onDone }) {
+    const value = h("output", { class: "code-value" }, code);
+    const done = h("button", { type: "button", class: "btn btn-primary btn-block", disabled: true, onClick: onDone }, doneLabel);
+    const copyLabel = h("span", { "aria-live": "polite" }, "Copiar");
+    const confirm = h("input", { type: "checkbox", id: "code-saved", onChange: (e) => {
+      done.disabled = !e.target.checked;
+    } });
+    return h(
+      "div",
+      { class: "stack" },
+      h("p", null, "Este é o código de ", h("strong", null, `@${username}`), ". Ele aparece uma única vez."),
+      h("div", { class: "code-box" }, value),
+      h(
+        "div",
+        { class: "row" },
+        h("button", { type: "button", class: "btn", onClick: () => copyCode(code, value, copyLabel) }, icon("copy", 16), copyLabel),
+        CONFIG.allowDownload && h("button", { type: "button", class: "btn", onClick: () => downloadCode(username, code) }, icon("download", 16), "Baixar .txt")
+      ),
+      h("label", { class: "check", for: "code-saved" }, confirm, h("span", null, "Guardei o código. Entendi que sem ele não há como recuperar a conta.")),
+      done
+    );
+  }
+  function openAuth(mode = "entrar") {
+    if (current) return;
+    const body = h("div", { class: "stack" });
+    const dialog = openDialog({ title: "Sua identidade", content: body, className: "auth", onClose: () => {
+      current = null;
+    } });
+    current = dialog;
+    const errorBox = () => h("p", { class: "form-error", role: "alert" });
+    const form = ({ fields, submitLabel, onSubmit }) => {
+      const error = errorBox();
+      const button = h("button", { type: "submit", class: "btn btn-primary btn-block" }, submitLabel);
+      return h("form", {
+        class: "stack",
+        novalidate: true,
+        onSubmit: async (event) => {
+          event.preventDefault();
+          error.textContent = "";
+          button.disabled = true;
+          try {
+            await onSubmit(new FormData(event.target));
+          } catch (err) {
+            error.textContent = err instanceof ApiError ? err.message : "Não foi possível concluir. Tente novamente.";
+            if (!(err instanceof ApiError)) console.error(err);
+            play("error");
+          } finally {
+            button.disabled = false;
+          }
+        }
+      }, fields, error, button);
+    };
+    const field = (label, input, hint) => h("label", { class: "field" }, h("span", null, label), input, hint && h("small", { class: "muted" }, hint));
+    const finish = (message) => {
+      dialog.close();
+      play("success");
+      toast(message, "success");
+      refresh({ keepScroll: true });
+    };
+    const views = {
+      entrar: () => {
+        const codeInput = h("input", { name: "code", type: "password", autocomplete: "current-password", spellcheck: "false", required: true, placeholder: `${CONFIG.codePrefix}-XXXXX-XXXXX-XXXXX-XXXXX`, class: "mono" });
+        const reveal = h("label", { class: "check" }, h("input", { type: "checkbox", onChange: (e) => {
+          codeInput.type = e.target.checked ? "text" : "password";
+        } }), h("span", null, "Mostrar código"));
+        return form({
+          fields: [
+            field("Nome de usuário", h("input", { name: "username", autocomplete: "username", autocapitalize: "none", spellcheck: "false", required: true, maxlength: 20 })),
+            field("Código de acesso", codeInput),
+            reveal
+          ],
+          submitLabel: "Entrar",
+          onSubmit: async (data) => {
+            const user = await login(data.get("username"), data.get("code"));
+            finish(`Você entrou como @${user.name}.`);
+          }
+        });
+      },
+      criar: () => form({
+        fields: field("Escolha um nome de usuário", h("input", { name: "username", autocomplete: "off", autocapitalize: "none", spellcheck: "false", required: true, maxlength: 20, placeholder: "ex.: lobo_cinza" }), "De 3 a 20 caracteres: letras sem acento, números ou _. Sem e-mail e sem senha."),
+        submitLabel: "Gerar meu código",
+        onSubmit: async (data) => {
+          const { user, code } = await register(data.get("username"));
+          dialog.setLocked(true);
+          play("success");
+          body.replaceChildren(codeReveal({ username: user.name, code, doneLabel: "Entrar no fórum", onDone: () => finish(`Boas-vindas, @${user.name}.`) }));
+          body.querySelector("button")?.focus();
+        }
+      })
+    };
+    const show = (selected) => {
+      const tab = (id, label) => h("button", { type: "button", class: "tab", "aria-pressed": String(id === selected), onClick: () => show(id) }, label);
+      body.replaceChildren(h("div", { class: "tabs" }, tab("entrar", "Entrar"), tab("criar", "Criar conta")), views[selected]());
+      body.querySelector("input")?.focus();
+    };
+    show(mode);
+  }
+
+  // build/src/ui/actions.js
+  function handleError(error) {
+    if (error instanceof ApiError) {
+      if (error.code === "auth") openAuth("criar");
+      else toast(error.message, "error");
+      return;
+    }
+    console.error(error);
+    toast("Algo deu errado. Recarregue a página e tente de novo.", "error");
+  }
+  async function attempt(task) {
+    try {
+      return await task();
+    } catch (error) {
+      handleError(error);
+      return void 0;
+    }
+  }
+
+  // build/src/ui/post-card.js
+  function userLink(author) {
+    return h(
+      "span",
+      { class: "user" },
+      h("a", { href: `#u-${author.name}`, class: "user-link" }, sigil(author.name, 18), `@${author.name}`),
+      author.demo && h("span", { class: "tag" }, "exemplo"),
+      author.staff && h("span", { class: "tag tag-staff" }, "equipe")
+    );
+  }
+  function voteBox(kind, item) {
+    const score = h("span", { class: "score" }, item.score);
+    const button = (value, name, label) => h("button", {
+      type: "button",
+      class: `vote vote-${name}`,
+      "aria-label": label,
+      "aria-pressed": String(item.myVote === value),
+      "data-silent": "true",
+      onClick: () => attempt(async () => {
+        const result = await vote(kind, item.id, value);
+        score.textContent = result.score;
+        up.setAttribute("aria-pressed", String(result.myVote === 1));
+        down.setAttribute("aria-pressed", String(result.myVote === -1));
+        play(name);
+      })
+    }, icon(name, 16));
+    const up = button(1, "up", "Votar a favor");
+    const down = button(-1, "down", "Votar contra");
+    return h("div", { class: "votes", role: "group", "aria-label": "Votos" }, up, score, down);
+  }
+  var REASONS = ["Spam ou golpe", "Assédio ou discurso de ódio", "Conteúdo sexual ou envolvendo menores", "Exposição de dados pessoais", "Violência ou conteúdo ilegal", "Outro motivo"];
+  function openReport(kind, id, onDone) {
+    const content = h(
+      "div",
+      { class: "stack" },
+      h("p", { class: "muted" }, "O item fica oculto para você assim que a denúncia é registrada."),
+      REASONS.map((reason) => h("button", {
+        type: "button",
+        class: "btn btn-block btn-left",
+        onClick: async () => {
+          dialog.close();
+          await attempt(async () => {
+            await report(kind, id, reason);
+            toast("Denúncia registrada.", "success");
+            onDone();
+          });
+        }
+      }, reason))
+    );
+    const dialog = openDialog({ title: "Por que denunciar?", content });
+  }
+  function heatGauge({ key, label, level }) {
+    return h(
+      "span",
+      { class: `heat heat-${key}`, title: "Calor da conversa: sobe com votos e respostas, esfria com o tempo" },
+      h("span", { class: "heat-bar", "aria-hidden": "true" }, h("span", { style: `width:${Math.round(level * 100)}%` })),
+      label
+    );
+  }
+  function postCard(post, { full = false } = {}) {
+    const saveLabel = h("span", { class: "word" }, post.saved ? "Salvo" : "Salvar");
+    const saveButton = h("button", {
+      type: "button",
+      class: "action",
+      "aria-label": "Salvar",
+      "aria-pressed": String(post.saved),
+      onClick: () => attempt(async () => {
+        const saved = await toggleSave(post.id);
+        saveLabel.textContent = saved ? "Salvo" : "Salvar";
+        saveButton.setAttribute("aria-pressed", String(saved));
+      })
+    }, icon("bookmark", 15), saveLabel);
+    const afterRemoval = () => {
+      if (full) location.hash = `c-${post.community}`;
+      else refresh({ keepScroll: true });
+    };
+    const moderation = post.mine ? h("button", {
+      type: "button",
+      class: "action",
+      "aria-label": "Remover publicação",
+      onClick: async () => {
+        const ok = await confirmDialog({ title: "Remover publicação?", message: "A publicação sai do fórum e não pode ser recuperada.", confirmLabel: "Remover" });
+        if (ok) await attempt(async () => {
+          await deletePost(post.id);
+          toast("Publicação removida.");
+          afterRemoval();
+        });
+      }
+    }, icon("trash", 15), h("span", { class: "word" }, "Remover")) : h("button", {
+      type: "button",
+      class: "action",
+      "aria-label": "Denunciar publicação",
+      onClick: async () => {
+        if (!await session()) return attempt(() => report("post", post.id, ""));
+        openReport("post", post.id, afterRemoval);
+      }
+    }, icon("flag", 15), h("span", { class: "word" }, "Denunciar"));
+    const link = post.url && h("p", { class: "post-url" }, icon("external", 14), externalLink(post.url, new URL(post.url).hostname));
+    return h(
+      "article",
+      { class: `card post${full ? " post-full" : ""}` },
+      voteBox("post", post),
+      h(
+        "div",
+        { class: "post-content" },
+        h(
+          "div",
+          { class: "meta" },
+          h("a", { href: `#c-${post.community}`, class: "community" }, `o/${post.community}`),
+          userLink(post.author),
+          time(post.createdAt)
+        ),
+        full ? h("h1", { class: "post-title" }, post.title) : h("h2", { class: "post-title" }, h("a", { href: `#p-${post.id}` }, post.title)),
+        link,
+        post.body && (full ? richText(post.body) : h("p", { class: "excerpt" }, post.body)),
+        h(
+          "div",
+          { class: "actions" },
+          h(
+            "a",
+            { class: "action", href: `#p-${post.id}`, "data-sound": "true", "aria-label": plural(post.commentCount, "comentário", "comentários") },
+            icon("comment", 15),
+            h("span", null, post.commentCount),
+            h("span", { class: "word" }, post.commentCount === 1 ? "comentário" : "comentários")
+          ),
+          saveButton,
+          moderation,
+          heatGauge(post.temperature)
+        )
+      )
+    );
+  }
+
+  // build/src/ui/search.js
+  var open = false;
+  function openSearch() {
+    if (open || document.querySelector("dialog[open]")) return;
+    open = true;
+    let active = 0;
+    let request = 0;
+    const input = h("input", { type: "search", placeholder: "Buscar publicações e comunidades", "aria-label": "Buscar", autocomplete: "off" });
+    const results = h("div", { class: "results" });
+    const dialog = openDialog({ title: "Buscar", content: h("div", { class: "stack" }, input, results), className: "palette", onClose: () => {
+      open = false;
+    } });
+    const links = () => [...results.querySelectorAll("a")];
+    const highlight = () => links().forEach((a, i) => a.classList.toggle("active", i === active));
+    const result = (hash, title, detail) => h("a", { href: `#${hash}`, class: "result", "data-sound": "true", onClick: () => dialog.close() }, h("span", null, title), h("small", null, detail));
+    const update = async () => {
+      const mine = ++request;
+      const found = await search(input.value);
+      if (mine !== request) return;
+      active = 0;
+      const items = [
+        ...found.communities.map((c) => result(`c-${c.slug}`, `o/${c.slug}`, "comunidade")),
+        ...found.posts.map((p) => result(`p-${p.id}`, p.title, `o/${p.community}`))
+      ];
+      results.replaceChildren(...items.length ? items : [h("p", { class: "empty" }, "Nada encontrado. Tente outra palavra.")]);
+      highlight();
+    };
+    input.addEventListener("input", update);
+    input.addEventListener("keydown", (event) => {
+      const count = links().length;
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        if (count) active = (active + (event.key === "ArrowDown" ? 1 : count - 1)) % count;
+        highlight();
+        links()[active]?.scrollIntoView({ block: "nearest" });
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        links()[active]?.click();
+      }
+    });
+    input.focus();
+    update();
+  }
+
+  // build/src/ui/chrome.js
+  var mac = /Mac|iPhone|iPad/.test(navigator.platform);
+  var signOut = () => attempt(async () => {
+    await logout();
+    toast("Você saiu.");
+    refresh({ keepScroll: true });
+  });
+  async function renderTabbar(activeHash) {
+    const user = await session();
+    const community = activeHash.startsWith("c-") ? activeHash.slice(2) : null;
+    const content = (glyph, label) => [h("span", { class: "tabbar-glyph" }, glyph), h("span", null, label)];
+    const link = (hash, glyph, label, extra = "") => h("a", {
+      href: `#${hash}`,
+      class: `tabbar-item ${extra}`,
+      "data-sound": "true",
+      "aria-current": activeHash === hash ? "page" : null,
+      // Tocar na aba atual volta ao topo.
+      onClick: () => {
+        if (location.hash === `#${hash}`) window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }, content(glyph, label));
+    const button = (glyph, label, onClick, extra = "") => h("button", { type: "button", class: `tabbar-item ${extra}`, onClick }, content(glyph, label));
+    const publishHash = community ? `publicar-${community}` : "publicar";
+    document.getElementById("tabbar").replaceChildren(
+      link("inicio", icon("home", 22), "Início"),
+      link("comunidades", icon("grid", 22), "Comunidades"),
+      user ? link(publishHash, icon("plus", 20), "Publicar", "tabbar-publish") : button(icon("plus", 20), "Publicar", () => openAuth("criar"), "tabbar-publish"),
+      button(icon("search", 22), "Buscar", openSearch),
+      user ? link(`u-${user.name}`, sigil(user.name, 22), "Perfil") : button(icon("user", 22), "Entrar", () => openAuth("entrar"))
+    );
+  }
+  async function renderHeader() {
+    const user = await session();
+    const soundButton = h("button", { type: "button", class: "icon-btn", "data-silent": "true" });
+    const paintSound = () => {
+      const on = isSoundOn();
+      soundButton.replaceChildren(icon(on ? "soundOn" : "soundOff"));
+      soundButton.setAttribute("aria-label", on ? "Desligar sons" : "Ligar sons");
+      soundButton.title = on ? "Desligar sons" : "Ligar sons";
+    };
+    soundButton.addEventListener("click", () => {
+      toggleSound();
+      paintSound();
+    });
+    paintSound();
+    const account = user ? [
+      h("a", { href: `#u-${user.name}`, class: "btn btn-ghost me hide-mobile", "aria-label": `Seu perfil, @${user.name}` }, sigil(user.name, 22), h("span", null, `@${user.name}`)),
+      h("button", { type: "button", class: "btn btn-ghost hide-mobile", onClick: signOut }, "Sair")
+    ] : [
+      h("button", { type: "button", class: "btn btn-ghost", onClick: () => openAuth("entrar") }, "Entrar"),
+      h("button", { type: "button", class: "btn btn-primary hide-mobile", onClick: () => openAuth("criar") }, "Criar conta")
+    ];
+    document.getElementById("topbar").replaceChildren(
+      h(
+        "div",
+        { class: "topbar-inner" },
+        h("a", { href: "#inicio", class: "brand", "aria-label": `${CONFIG.name}, página inicial` }, brandMark(), h("span", null, CONFIG.name)),
+        h(
+          "button",
+          { type: "button", class: "search-trigger", "aria-label": "Buscar", onClick: openSearch },
+          icon("search", 16),
+          h("span", null, "Buscar"),
+          h("kbd", null, mac ? "⌘K" : "Ctrl K")
+        ),
+        h("div", { class: "topbar-actions" }, soundButton, account)
+      )
+    );
+  }
+  async function renderSidenav(activeHash) {
+    const communities = await listCommunities();
+    const item = (hash, label, extra) => h("a", { href: `#${hash}`, class: "nav-item", "data-sound": "true", "aria-current": activeHash === hash ? "page" : null }, label, extra);
+    document.getElementById("sidenav").replaceChildren(
+      h("div", { class: "nav-group" }, item("inicio", "Início"), item("comunidades", "Comunidades"), item("regras", "Regras")),
+      h(
+        "div",
+        { class: "nav-group" },
+        h("p", { class: "nav-title" }, "Comunidades"),
+        communities.map((c) => item(`c-${c.slug}`, `o/${c.slug}`, c.joined && h("span", { class: "dot", title: "Você participa" })))
+      )
+    );
+  }
+  async function activityRail() {
+    const events = await recentActivity();
+    return h(
+      "div",
+      { class: "stack" },
+      h(
+        "section",
+        { class: "card panel" },
+        h("h2", null, h("span", { class: "pulse", "aria-hidden": "true" }), "Acontecendo agora"),
+        h("ul", { class: "activity" }, events.map(
+          (e) => h(
+            "li",
+            null,
+            h(
+              "a",
+              { href: `#p-${e.postId}` },
+              sigil(e.author.name, 26),
+              h(
+                "span",
+                null,
+                h("span", { class: "activity-who" }, `@${e.author.name} ${e.type === "post" ? "publicou" : "comentou"}, ${timeAgo(e.at)}`),
+                h("span", { class: "activity-title" }, e.title)
+              )
+            )
+          )
+        ))
+      ),
+      h(
+        "section",
+        { class: "card panel" },
+        h("h2", null, "Como o calor funciona"),
+        h("p", { class: "muted" }, "Votos e respostas aquecem uma conversa. Sem movimento, ela perde metade do calor a cada 18 horas e dá lugar a outras.")
+      )
+    );
+  }
+  function joinButton(community, onChange) {
+    const button = h("button", {
+      type: "button",
+      class: `btn ${community.joined ? "" : "btn-primary"}`,
+      onClick: () => attempt(async () => {
+        const updated = await toggleJoin(community.slug);
+        onChange?.(updated);
+      })
+    }, community.joined ? "Participando" : "Participar");
+    return button;
+  }
+  var communityStats = (c) => `${plural(c.members, "membro", "membros")}, ${plural(c.posts, "publicação", "publicações")}`;
+  function renderFooter() {
+    document.getElementById("footer").replaceChildren(
+      h(
+        "div",
+        { class: "footer-inner" },
+        h("p", null, persistent ? "Protótipo: tudo fica salvo apenas neste navegador, e os posts iniciais são exemplos." : "Protótipo: o armazenamento está bloqueado, então tudo some ao recarregar. Os posts iniciais são exemplos."),
+        h(
+          "div",
+          { class: "row" },
+          h("a", { href: "#regras" }, "Regras"),
+          h("button", {
+            type: "button",
+            class: "action",
+            onClick: async () => {
+              const ok = await confirmDialog({ title: "Apagar dados locais?", message: "Contas, publicações e votos deste navegador serão apagados e os exemplos voltam.", confirmLabel: "Apagar tudo" });
+              if (!ok) return;
+              await resetData();
+              toast("Dados locais apagados.");
+              if (location.hash === "#inicio") refresh();
+              else location.hash = "inicio";
+            }
+          }, "Apagar dados locais")
+        )
+      )
+    );
+  }
+
+  // build/src/pages/feed.js
+  var sort = "brasa";
+  var TABS = [["brasa", "Em brasa"], ["novos", "Novos"], ["top", "Mais votados"]];
+  function keyDemo() {
+    const value = h("output", { class: "code-value", "aria-label": "Código de exemplo" }, generateCode());
+    let timer = null;
+    const shuffle = () => {
+      clearInterval(timer);
+      const target2 = generateCode();
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        value.textContent = target2;
+        return;
+      }
+      let fixed = 0;
+      timer = setInterval(() => {
+        fixed += 2;
+        const noise = generateCode();
+        value.textContent = target2.slice(0, fixed) + noise.slice(fixed);
+        if (fixed >= target2.length) clearInterval(timer);
+      }, 35);
+    };
+    return h(
+      "div",
+      { class: "keycard" },
+      h("div", { class: "keycard-row" }, h("span", null, "Chave de acesso"), h("span", { class: "tag" }, "exemplo")),
+      h("div", { class: "code-box" }, value),
+      h("button", { type: "button", class: "btn", onClick: shuffle }, "Gerar outra")
+    );
+  }
+  function hero(communities) {
+    const chips = (extra = "") => communities.map((c) => h("a", { href: `#c-${c.slug}`, class: `chip ${extra}`, "data-sound": "true" }, `o/${c.slug}`));
+    const clone = h("div", { class: "marquee-set dup", "aria-hidden": "true", inert: true }, chips(), chips());
+    return h(
+      "div",
+      { class: "hero-wrap" },
+      h(
+        "section",
+        { class: "hero" },
+        h(
+          "div",
+          { class: "hero-copy" },
+          h("h1", null, "Um nome, um código e a conversa é sua."),
+          h("p", null, `${CONFIG.name} é um fórum sem e-mail e sem senha. O site gera sua chave, você guarda e entra nas comunidades.`),
+          h(
+            "div",
+            { class: "row" },
+            h("button", { type: "button", class: "btn btn-primary btn-lg", onClick: () => openAuth("criar") }, "Criar identidade"),
+            h("button", { type: "button", class: "btn btn-lg", onClick: () => openAuth("entrar") }, "Já tenho código")
+          )
+        ),
+        keyDemo()
+      ),
+      h("div", { class: "marquee" }, h("div", { class: "marquee-track" }, h("div", { class: "marquee-set" }, chips(), chips("dup")), clone))
+    );
+  }
+  async function feedPage(slug) {
+    const community = slug ? await getCommunity(slug) : null;
+    const [posts, user, communities] = await Promise.all([listPosts({ community: slug, sort }), session(), listCommunities()]);
+    const list = h("div", { class: "feed" });
+    const paint = (items) => list.replaceChildren(...items.length ? items.map((p) => postCard(p)) : [h("p", { class: "empty" }, "Nenhuma publicação por aqui ainda. Comece a primeira conversa.")]);
+    paint(posts);
+    const tabs = h("div", { class: "tabs", role: "group", "aria-label": "Ordenar" }, TABS.map(([id, label]) => h("button", {
+      type: "button",
+      class: "tab",
+      "aria-pressed": String(sort === id),
+      onClick: async (event) => {
+        sort = id;
+        for (const tab of tabs.children) tab.setAttribute("aria-pressed", String(tab === event.currentTarget));
+        paint(await listPosts({ community: slug, sort }));
+      }
+    }, label)));
+    const toolbar = h(
+      "div",
+      { class: "toolbar" },
+      tabs,
+      h("a", {
+        href: slug ? `#publicar-${slug}` : "#publicar",
+        class: "btn btn-primary hide-mobile",
+        onClick: (e) => {
+          if (!user) {
+            e.preventDefault();
+            openAuth("criar");
+          }
+        }
+      }, icon("plus", 16), "Publicar")
+    );
+    const header = community ? h(
+      "header",
+      { class: "community-head" },
+      h("div", null, h("h1", null, `o/${community.slug}`), h("p", null, community.description), h("p", { class: "muted" }, communityStats(community))),
+      joinButton(community, () => refresh({ keepScroll: true }))
+    ) : user ? h("header", { class: "page-head" }, h("h1", null, `Olá, @${user.name}`), h("p", { class: "muted" }, "Veja o que está quente agora.")) : hero(communities);
+    return {
+      title: community ? `o/${community.slug}` : null,
+      main: h("div", null, header, toolbar, list),
+      rail: await activityRail()
+    };
+  }
+
+  // build/src/ui/comments.js
+  function commentForm({ postId, parentId = null, onCreated, onCancel, signedIn }) {
+    if (!signedIn) {
+      return h(
+        "div",
+        { class: "card gate" },
+        h("p", null, "Para comentar, crie uma identidade. Leva menos de um minuto."),
+        h("button", { type: "button", class: "btn btn-primary", onClick: () => openAuth("criar") }, "Criar identidade")
+      );
+    }
+    const textarea = h("textarea", { rows: parentId ? 3 : 4, maxlength: CONFIG.limits.comment, "aria-label": parentId ? "Sua resposta" : "Seu comentário", placeholder: "Escreva aqui. Comece uma linha com > para citar." });
+    const submit = h("button", { type: "submit", class: "btn btn-primary" }, parentId ? "Responder" : "Comentar");
+    const send = () => attempt(async () => {
+      submit.disabled = true;
+      try {
+        const comment = await createComment(postId, parentId, textarea.value);
+        textarea.value = "";
+        play("success");
+        onCreated(comment);
+      } finally {
+        submit.disabled = false;
+      }
+    });
+    textarea.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && !submit.disabled) send();
+    });
+    return h(
+      "form",
+      { class: "comment-form", onSubmit: (e) => {
+        e.preventDefault();
+        send();
+      } },
+      textarea,
+      h(
+        "div",
+        { class: "row end" },
+        h("small", { class: "muted hint" }, "Ctrl + Enter envia"),
+        onCancel && h("button", { type: "button", class: "btn btn-ghost", onClick: onCancel }, "Cancelar"),
+        submit
+      )
+    );
+  }
+  function commentTree(comments, { postId, signedIn }) {
+    const children = /* @__PURE__ */ new Map();
+    for (const c of comments) {
+      if (!children.has(c.parentId)) children.set(c.parentId, []);
+      children.get(c.parentId).push(c);
+    }
+    const ordered = (id) => (children.get(id) ?? []).sort((a, b) => b.score - a.score || a.createdAt - b.createdAt);
+    const node = (comment, depth) => {
+      const replies = h("div", { class: `replies${depth >= 4 ? " replies-flat" : ""}` }, ordered(comment.id).map((c) => node(c, depth + 1)));
+      const slot = h("div");
+      const body = h("div", { class: "comment-body" });
+      const head = h("div", { class: "meta" });
+      const toggle = h("button", {
+        type: "button",
+        class: "collapse",
+        "aria-expanded": "true",
+        "aria-label": "Recolher comentário",
+        onClick: () => {
+          const open2 = toggle.getAttribute("aria-expanded") !== "true";
+          toggle.setAttribute("aria-expanded", String(open2));
+          toggle.setAttribute("aria-label", open2 ? "Recolher comentário" : "Expandir comentário");
+          toggle.textContent = open2 ? "−" : "+";
+          body.hidden = !open2;
+          replies.hidden = !open2;
+        }
+      }, "−");
+      const paint = (view) => {
+        head.replaceChildren(...[toggle, view.author ? userLink(view.author) : h("span", { class: "muted" }, "removido"), time(view.createdAt)]);
+        if (view.body === null) {
+          body.replaceChildren(h("p", { class: "muted removed" }, view.removedLabel));
+          return;
+        }
+        const reply = h("button", {
+          type: "button",
+          class: "action",
+          onClick: () => {
+            if (!signedIn) return openAuth("criar");
+            if (slot.firstChild) return slot.replaceChildren();
+            slot.replaceChildren(commentForm({
+              postId,
+              parentId: view.id,
+              signedIn,
+              onCancel: () => slot.replaceChildren(),
+              onCreated: (created) => {
+                slot.replaceChildren();
+                replies.prepend(node(created, depth + 1));
+              }
+            }));
+            slot.querySelector("textarea").focus();
+          }
+        }, "Responder");
+        const manage = view.mine ? h("button", {
+          type: "button",
+          class: "action",
+          onClick: async () => {
+            const ok = await confirmDialog({ title: "Remover comentário?", message: "O texto é apagado. As respostas continuam visíveis.", confirmLabel: "Remover" });
+            if (ok) await attempt(async () => paint(await deleteComment(view.id)));
+          }
+        }, "Remover") : h("button", {
+          type: "button",
+          class: "action",
+          onClick: () => {
+            if (!signedIn) return openAuth("criar");
+            openReport("comment", view.id, () => paint({ ...view, author: null, body: null, removedLabel: "Você denunciou este comentário." }));
+          }
+        }, "Denunciar");
+        body.replaceChildren(richText(view.body), h("div", { class: "actions" }, voteBox("comment", view), reply, manage), slot);
+      };
+      paint(comment);
+      return h("div", { class: "comment" }, head, body, replies);
+    };
+    const list = h("div", { class: "comment-list" }, ordered(null).map((c) => node(c, 0)));
+    const empty = h("p", { class: "empty" }, "Ninguém comentou ainda. A primeira resposta é sua.");
+    if (!list.firstChild) list.append(empty);
+    return h(
+      "section",
+      { class: "comments", "aria-label": "Comentários" },
+      commentForm({
+        postId,
+        signedIn,
+        onCreated: (created) => {
+          empty.remove();
+          list.prepend(node(created, 0));
+        }
+      }),
+      list
+    );
+  }
+
+  // build/src/pages/post.js
+  async function postPage(id) {
+    const post = await getPost(id);
+    const [comments, user] = await Promise.all([listComments(id), session()]);
+    return {
+      title: post.title,
+      main: h(
+        "div",
+        { class: "stack" },
+        h("a", { href: `#c-${post.community}`, class: "back" }, `Voltar para o/${post.community}`),
+        postCard(post, { full: true }),
+        commentTree(comments, { postId: id, signedIn: Boolean(user) })
+      ),
+      rail: await activityRail()
+    };
+  }
+
+  // build/src/pages/compose.js
+  async function composePage(preselected) {
+    const [user, communities] = await Promise.all([session(), listCommunities()]);
+    if (!user) {
+      return {
+        title: "Publicar",
+        main: h(
+          "div",
+          { class: "card gate" },
+          h("h1", null, "Publicar"),
+          h("p", null, "Você precisa de uma identidade para publicar."),
+          h("button", { type: "button", class: "btn btn-primary", onClick: () => openAuth("criar") }, "Criar identidade")
+        )
+      };
+    }
+    const stored = readJson(CONFIG.draftKey, {});
+    const draft = stored.owner === user.name ? stored : {};
+    let kind = draft.kind ?? "texto";
+    const select = h("select", { name: "community", id: "f-community", required: true }, communities.map((c) => h("option", { value: c.slug }, `o/${c.slug}`)));
+    select.value = preselected ?? draft.community ?? communities[0].slug;
+    if (!select.value) select.value = communities[0].slug;
+    const title = h("input", { name: "title", id: "f-title", maxlength: CONFIG.limits.title, required: true, value: draft.title ?? "", placeholder: "Um título claro atrai respostas melhores" });
+    const counter = h("small", { class: "muted" });
+    const body = h("textarea", { name: "body", id: "f-body", rows: 9, maxlength: CONFIG.limits.body, value: draft.body ?? "", placeholder: "Escreva. Comece uma linha com > para citar." });
+    const url = h("input", { name: "url", id: "f-url", type: "url", value: draft.url ?? "", placeholder: "https://" });
+    const bodyField = h("label", { class: "field" }, h("span", null, "Texto"), body);
+    const urlField = h("label", { class: "field" }, h("span", null, "Link"), url);
+    const save = () => writeJson(CONFIG.draftKey, { owner: user.name, kind, community: select.value, title: title.value, body: body.value, url: url.value });
+    const sync = () => {
+      counter.textContent = `${title.value.length}/${CONFIG.limits.title}`;
+      bodyField.hidden = kind !== "texto";
+      urlField.hidden = kind !== "link";
+    };
+    const tabs = h("div", { class: "tabs" }, ["texto", "link"].map((id) => h("button", {
+      type: "button",
+      class: "tab",
+      "data-kind": id,
+      "aria-pressed": String(kind === id),
+      onClick: () => {
+        kind = id;
+        for (const tab of tabs.children) tab.setAttribute("aria-pressed", String(tab.dataset.kind === id));
+        sync();
+        save();
+      }
+    }, id === "texto" ? "Texto" : "Link")));
+    const submit = h("button", { type: "submit", class: "btn btn-primary" }, "Publicar");
+    const form = h(
+      "form",
+      {
+        class: "card form stack",
+        novalidate: true,
+        onInput: () => {
+          sync();
+          save();
+        },
+        onSubmit: (event) => {
+          event.preventDefault();
+          submit.disabled = true;
+          attempt(async () => {
+            const post = await createPost({ community: select.value, title: title.value, body: body.value, url: url.value, kind });
+            writeJson(CONFIG.draftKey, {});
+            play("success");
+            toast("Publicado.", "success");
+            location.hash = `p-${post.id}`;
+          }).finally(() => {
+            submit.disabled = false;
+          });
+        }
+      },
+      tabs,
+      h("label", { class: "field" }, h("span", null, "Comunidade"), select),
+      h("label", { class: "field" }, h("span", null, "Título"), title, counter),
+      bodyField,
+      urlField,
+      h("div", { class: "row end" }, submit)
+    );
+    sync();
+    return { title: "Publicar", main: h("div", null, h("header", { class: "page-head" }, h("h1", null, "Nova publicação")), form) };
+  }
+
+  // build/src/pages/communities.js
+  async function communitiesPage() {
+    const [communities, user] = await Promise.all([listCommunities(), session()]);
+    const cards = communities.map((c) => h(
+      "article",
+      { class: "card community-card" },
+      h("h2", null, h("a", { href: `#c-${c.slug}` }, `o/${c.slug}`)),
+      h("p", null, c.description),
+      h(
+        "div",
+        { class: "community-foot" },
+        h("small", { class: "muted" }, communityStats(c)),
+        joinButton(c, () => refresh({ keepScroll: true }))
+      )
+    ));
+    const form = h(
+      "form",
+      {
+        class: "card form stack",
+        novalidate: true,
+        onSubmit: (event) => {
+          event.preventDefault();
+          if (!user) return openAuth("criar");
+          const data = new FormData(event.target);
+          attempt(async () => {
+            const created = await createCommunity({ slug: data.get("slug"), description: data.get("description") });
+            play("success");
+            location.hash = `c-${created.slug}`;
+          });
+        }
+      },
+      h("h2", null, "Criar comunidade"),
+      h("label", { class: "field" }, h("span", null, "Endereço (o/…)"), h("input", { name: "slug", id: "f-slug", maxlength: 20, autocapitalize: "none", spellcheck: "false", placeholder: "fotografia" })),
+      h("label", { class: "field" }, h("span", null, "Descrição"), h("textarea", { name: "description", id: "f-description", rows: 2, maxlength: CONFIG.limits.description, placeholder: "Sobre o que é e para quem?" })),
+      h("div", { class: "row end" }, h("button", { type: "submit", class: "btn btn-primary" }, "Criar comunidade"))
+    );
+    return {
+      title: "Comunidades",
+      main: h("div", { class: "stack" }, h("header", { class: "page-head" }, h("h1", null, "Comunidades")), h("div", { class: "grid" }, cards), form)
+    };
+  }
+
+  // build/src/pages/profile.js
+  async function changeCode(username) {
+    const ok = await confirmDialog({ title: "Gerar um código novo?", message: "O código atual deixa de funcionar imediatamente.", confirmLabel: "Gerar novo código" });
+    if (!ok) return;
+    await attempt(async () => {
+      const code = await rotateCode();
+      const holder = h("div");
+      const dialog = openDialog({ title: "Seu novo código", content: holder, className: "auth", dismissible: false });
+      holder.append(codeReveal({ username, code, doneLabel: "Concluir", onDone: () => {
+        dialog.close();
+        toast("Código atualizado.", "success");
+      } }));
+    });
+  }
+  async function profilePage(name) {
+    const profile = await getProfile(name);
+    const { user, isMe } = profile;
+    const posts = await listPosts({ author: name, sort: "novos" });
+    const saved = isMe ? await listPosts({ saved: true, sort: "novos" }) : [];
+    const empty = (text) => [h("p", { class: "empty" }, text)];
+    const views = {
+      publicacoes: ["Publicações", () => posts.length ? posts.map((p) => postCard(p)) : empty("Nenhuma publicação ainda.")],
+      comentarios: ["Comentários", () => profile.comments.length ? profile.comments.map((c) => h(
+        "article",
+        { class: "card panel" },
+        h("div", { class: "meta" }, h("a", { href: `#p-${c.postId}` }, c.postTitle), time(c.createdAt)),
+        c.body === null ? h("p", { class: "muted" }, c.removedLabel) : richText(c.body)
+      )) : empty("Nenhum comentário ainda.")],
+      ...isMe && { salvos: ["Salvos", () => saved.length ? saved.map((p) => postCard(p)) : empty('Use "Salvar" em uma publicação para guardá-la aqui.')] }
+    };
+    const list = h("div", { class: "feed" });
+    const tabs = h("div", { class: "tabs toolbar" }, Object.entries(views).map(([id, [label, build]]) => h("button", {
+      type: "button",
+      class: "tab",
+      "aria-pressed": String(id === "publicacoes"),
+      onClick: (event) => {
+        for (const tab of tabs.children) tab.setAttribute("aria-pressed", String(tab === event.currentTarget));
+        list.replaceChildren(...build());
+      }
+    }, label)));
+    list.replaceChildren(...views.publicacoes[1]());
+    return {
+      title: `@${user.name}`,
+      main: h(
+        "div",
+        null,
+        h(
+          "header",
+          { class: "profile-head" },
+          sigil(user.name, 72),
+          h(
+            "div",
+            { class: "profile-info" },
+            h("h1", null, `@${user.name}`),
+            h("p", { class: "muted" }, user.demo ? "Perfil de exemplo, " : "", "por aqui desde ", time(user.createdAt), `. ${plural(profile.reputation, "ponto", "pontos")} de reputação.`)
+          ),
+          isMe && h(
+            "div",
+            { class: "row" },
+            h("button", { type: "button", class: "btn", onClick: () => changeCode(user.name) }, "Gerar novo código"),
+            h("button", { type: "button", class: "btn btn-ghost only-mobile", onClick: signOut }, "Sair")
+          )
+        ),
+        tabs,
+        list
+      )
+    };
+  }
+
+  // build/src/pages/static.js
+  var RULES = [
+    ["Discuta ideias, não ataque pessoas", "Assédio, perseguição e discurso de ódio resultam em remoção."],
+    ["Nada ilegal", "Conteúdo que envolva exploração de menores é removido e denunciado às autoridades. Golpes e venda de produtos proibidos também não entram."],
+    ["Não exponha ninguém", "Nome completo, endereço, telefone, documentos e fotos de terceiros sem autorização ficam de fora."],
+    ["Sem spam", "Propaganda repetida, correntes e links enganosos são apagados."],
+    ["Cuide do seu código", "Ele é a sua conta. Ninguém da equipe vai pedir o código."]
+  ];
+  async function rulesPage() {
+    return {
+      title: "Regras",
+      main: h(
+        "div",
+        { class: "stack" },
+        h("header", { class: "page-head" }, h("h1", null, "Regras"), h("p", { class: "muted" }, `Valem para todas as comunidades da ${CONFIG.name}.`)),
+        h("ol", { class: "card rules" }, RULES.map(([title, text]) => h("li", null, h("strong", null, title), h("p", { class: "muted" }, text))))
+      )
+    };
+  }
+  async function notFoundPage(message = "O endereço não corresponde a nenhuma página.") {
+    return {
+      title: "Não encontrado",
+      main: h(
+        "div",
+        { class: "card gate" },
+        h("h1", null, "Nada aqui"),
+        h("p", null, message),
+        h("a", { href: "#inicio", class: "btn btn-primary" }, "Ir para o início")
+      )
+    };
+  }
+
+  // build/src/router.js
+  var EXACT = { "": () => feedPage(), inicio: () => feedPage(), comunidades: communitiesPage, regras: rulesPage, publicar: () => composePage() };
+  var PREFIXED = { c: feedPage, p: postPage, u: profilePage, publicar: composePage };
+  function resolve(hash) {
+    const route = hash.replace(/^#/, "");
+    if (Object.hasOwn(EXACT, route)) return EXACT[route];
+    const dash = route.indexOf("-");
+    const prefix = route.slice(0, dash);
+    if (dash > 0 && Object.hasOwn(PREFIXED, prefix)) return () => PREFIXED[prefix](route.slice(dash + 1));
+    return () => notFoundPage();
+  }
+
+  // build/src/main.js
+  var main = document.getElementById("main");
+  var rail = document.getElementById("rail");
+  var version = 0;
+  async function render({ keepScroll = false } = {}) {
+    const mine = ++version;
+    const scroll = window.scrollY;
+    let view;
+    try {
+      view = await resolve(location.hash)();
+    } catch (error) {
+      if (error.code !== "not_found") handleError(error);
+      view = await notFoundPage(error instanceof ApiError ? error.message : void 0);
+    }
+    const active = location.hash.slice(1) || "inicio";
+    await Promise.all([renderHeader(), renderSidenav(active), renderTabbar(active)]);
+    if (mine !== version) return;
+    main.replaceChildren(view.main);
+    rail.replaceChildren(...view.rail ? [view.rail] : []);
+    document.body.classList.toggle("no-rail", !view.rail);
+    document.title = view.title ? `${view.title} | ${CONFIG.name}` : CONFIG.name;
+    window.scrollTo(0, keepScroll ? scroll : 0);
+  }
+  window.addEventListener("hashchange", async () => {
+    document.querySelectorAll("dialog[open]:not(.auth)").forEach((d) => d.close());
+    await render();
+    main.focus({ preventScroll: true });
+  });
+  document.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      openSearch();
+    }
+  });
+  document.getElementById("skip").addEventListener("click", (event) => {
+    event.preventDefault();
+    main.focus();
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key === CONFIG.storageKey) {
+      reload();
+      render({ keepScroll: true });
+    }
+  });
+  onRefresh(render);
+  initSound();
+  renderFooter();
+  render();
+})();
+</script>
+
+</body></html>
